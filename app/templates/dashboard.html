@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Sentiment Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>News Sentiment Tracker</h1>
+        <p class="subtitle">Daily AI & Tech News Sentiment Analysis</p>
+    </header>
+
+    <main>
+
+        <!-- Section 1: Today's Summary -->
+        <section class="summary-grid">
+            <div class="card sentiment-card" id="today-card">
+                <p class="card-label">Today's Sentiment</p>
+                <h2 id="today-label">—</h2>
+                <p id="today-compound" class="compound-score">—</p>
+            </div>
+            <div class="card">
+                <p class="card-label">Positive</p>
+                <h2 id="today-positive" class="positive">—</h2>
+            </div>
+            <div class="card">
+                <p class="card-label">Negative</p>
+                <h2 id="today-negative" class="negative">—</h2>
+            </div>
+            <div class="card">
+                <p class="card-label">Neutral</p>
+                <h2 id="today-neutral" class="neutral-count">—</h2>
+            </div>
+            <div class="card">
+                <p class="card-label">Total Analysed</p>
+                <h2 id="today-total">—</h2>
+            </div>
+        </section>
+
+        <!-- Section 2: 30-Day Trend -->
+        <section class="chart-section">
+            <h3>30-Day Sentiment Trend</h3>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 3: Distribution -->
+        <section class="chart-section donut-section">
+            <h3>Overall Sentiment Distribution</h3>
+            <div class="chart-container donut-container">
+                <canvas id="distributionChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section 4: Headlines Table -->
+        <section class="headlines-section">
+            <h3>Latest Headlines</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="ALL">All</button>
+                <button class="filter-btn positive-btn" data-filter="POSITIVE">Positive</button>
+                <button class="filter-btn negative-btn" data-filter="NEGATIVE">Negative</button>
+                <button class="filter-btn neutral-btn" data-filter="NEUTRAL">Neutral</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="headlines-table">
+                    <thead>
+                        <tr>
+                            <th>Source</th>
+                            <th>Headline</th>
+                            <th>Sentiment</th>
+                            <th>Score</th>
+                            <th>Published</th>
+                        </tr>
+                    </thead>
+                    <tbody id="headlines-body">
+                        <tr><td colspan="5" class="loading">Loading headlines...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Last updated: <span id="last-updated">—</span></p>
+        <p>Powered by VADER NLP + NewsAPI</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

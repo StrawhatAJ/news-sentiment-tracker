@@ -1,0 +1,20 @@
+# cron.yml
+# Defines the schedule for automated pipeline runs.
+# Parsed by scheduler.py — edit this file to change timing without touching code.
+
+jobs:
+  - name: daily_sentiment_pipeline
+    description: Fetches news headlines and runs VADER sentiment analysis
+    schedule:
+      type: daily
+      time: "06:00"
+    script: scripts/run_pipeline.py
+    enabled: true
+
+  - name: hourly_health_check
+    description: Logs a heartbeat so we know the scheduler is alive
+    schedule:
+      type: interval
+      every: 60
+    script: scripts/health_check.py
+    enabled: true

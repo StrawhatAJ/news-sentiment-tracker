@@ -1,0 +1,201 @@
+/* ─── Variables ────────────────────────────────────────────────── */
+:root {
+    --bg:           #0f1117;
+    --surface:      #1a1d2e;
+    --border:       #2a2d3e;
+    --text:         #e2e8f0;
+    --text-muted:   #8892a4;
+    --positive:     #4ade80;
+    --negative:     #f87171;
+    --neutral:      #94a3b8;
+    --accent:       #6366f1;
+    --radius:       12px;
+}
+
+/* ─── Reset & Base ─────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background:  var(--bg);
+    color:       var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    min-height:  100vh;
+}
+
+/* ─── Header ───────────────────────────────────────────────────── */
+header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 { font-size: 2rem; }
+
+.subtitle {
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ─── Main Layout ──────────────────────────────────────────────── */
+main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ─── Cards ────────────────────────────────────────────────────── */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.card {
+    background:    var(--surface);
+    border:        1px solid var(--border);
+    border-radius: var(--radius);
+    padding:       1.5rem;
+    text-align:    center;
+}
+
+.card-label {
+    font-size:  0.8rem;
+    color:      var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.card h2 { font-size: 2rem; }
+
+.sentiment-card h2 { font-size: 1.4rem; }
+
+.compound-score {
+    font-size:  1.1rem;
+    color:      var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.positive     { color: var(--positive); }
+.negative     { color: var(--negative); }
+.neutral-count { color: var(--neutral); }
+
+/* ─── Charts ───────────────────────────────────────────────────── */
+.chart-section {
+    background:    var(--surface);
+    border:        1px solid var(--border);
+    border-radius: var(--radius);
+    padding:       1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-section h3 {
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.chart-container { position: relative; height: 280px; }
+.donut-container  { height: 300px; max-width: 400px; margin: 0 auto; }
+
+/* ─── Headlines Table ──────────────────────────────────────────── */
+.headlines-section {
+    background:    var(--surface);
+    border:        1px solid var(--border);
+    border-radius: var(--radius);
+    padding:       1.5rem;
+}
+
+.headlines-section h3 {
+    color:          var(--text-muted);
+    font-size:      0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom:  1rem;
+}
+
+.filter-buttons {
+    display:        flex;
+    gap:            0.5rem;
+    margin-bottom:  1rem;
+    flex-wrap:      wrap;
+}
+
+.filter-btn {
+    padding:       0.4rem 1rem;
+    border-radius: 20px;
+    border:        1px solid var(--border);
+    background:    transparent;
+    color:         var(--text-muted);
+    cursor:        pointer;
+    font-size:     0.85rem;
+    transition:    all 0.2s;
+}
+
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.filter-btn.positive-btn.active       { background: var(--positive); border-color: var(--positive); color: #000; }
+.filter-btn.negative-btn.active       { background: var(--negative); border-color: var(--negative); color: #000; }
+
+.table-wrapper { overflow-x: auto; }
+
+table {
+    width:           100%;
+    border-collapse: collapse;
+    font-size:       0.9rem;
+}
+
+th {
+    text-align:     left;
+    padding:        0.75rem 1rem;
+    color:          var(--text-muted);
+    border-bottom:  1px solid var(--border);
+    font-weight:    600;
+    font-size:      0.8rem;
+    text-transform: uppercase;
+}
+
+td {
+    padding:       0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td      { background: rgba(255,255,255,0.02); }
+
+td a {
+    color:           var(--text);
+    text-decoration: none;
+}
+
+td a:hover { color: var(--accent); }
+
+.badge {
+    display:       inline-block;
+    padding:       0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size:     0.75rem;
+    font-weight:   600;
+}
+
+.badge-POSITIVE { background: rgba(74,222,128,0.15); color: var(--positive); }
+.badge-NEGATIVE { background: rgba(248,113,113,0.15); color: var(--negative); }
+.badge-NEUTRAL  { background: rgba(148,163,184,0.15); color: var(--neutral);  }
+
+.loading { text-align: center; color: var(--text-muted); padding: 2rem; }
+
+/* ─── Footer ───────────────────────────────────────────────────── */
+footer {
+    text-align:    center;
+    padding:       2rem;
+    color:         var(--text-muted);
+    font-size:     0.85rem;
+    border-top:    1px solid var(--border);
+    margin-top:    2rem;
+}
+
+/* ─── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
